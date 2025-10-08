@@ -1,4 +1,0 @@
-# ここに必要なパッケージを追加してください
-mod_wsgi
-flask
-gunicorn
