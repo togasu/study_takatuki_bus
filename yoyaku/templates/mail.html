@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+  <title>Sojo Bus</title>
+  <style>
+    body {
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      padding: 0;
+      background-color: white;
+    }
+
+    table {
+      border-collapse: collapse;
+    }
+    
+    td {
+      text-align: center;
+      vertical-align: middle;
+      width: 20%;
+    }
+    
+    .bus {
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      height: 100%;
+    }
+
+    .info {
+      text-align: center;
+      background-color: floralwhite;
+      border-collapse: collapse;
+      width: 100%;
+    }
+
+    .seat,
+    .hidden,
+    .me {
+      width: 100%;
+      aspect-ratio: 1/1;
+    }
+
+    .seat {
+      position: relative;
+      border: 1px solid;
+      text-align: center;
+      border-radius: 11.5px;
+      background-color: white;
+    }
+
+    .hidden {
+      background-color: white;
+      padding: 0 auto;
+      font-size: 10px;  
+    }
+
+    .me {
+      position: relative;
+      border: 1px solid;
+      text-align: center;
+      border-radius: 11.5px;
+      background-color: #3253a8;
+    }
+
+    input[type="halfhidden"] {
+      display: none;
+    }
+
+    .senaka {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 10px;
+      border: 1px solid;
+      text-align: center;
+      line-height: 10%;
+      border-radius: 0 0 10px 10px;
+      box-sizing: content-box;
+      -moz-box-sizing: border-box;
+      -webkit-box-sizing: border-box;
+    }
+
+    .container {
+      margin-top: 20px;
+    }
+
+    .title {
+      color: #3253a8; 
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h3 class="title">Sojo Bus 予約システム</h3>
+    <p>シャトルバスのご予約ありがとうございます．<br>下記内容にて予約が完了しました.</p>
+
+    <table class="info">
+      <tr>
+        <th>出発時刻</th>
+        <th>号車</th>
+        <th>座席</th>
+      </tr>
+      <tr>
+		    <td>{{ day }}発</td>
+        <td>{{ busid }}</td>
+        <td>{{ booked }}番</td>
+      </tr>
+    </table>
+    <br>
+
+    <table class="bus">
+      {% for seat in seat %}
+        {% if loop.index == 1 %}
+          <tr>
+            <td>
+              {% if seat == '0' %}
+              <div class="seat">
+              {% else %}
+              <div class="me">
+              {% endif %}
+              {{loop.index}}
+              <div class="senaka"></div>
+              </div>
+            </td>
+            <td>
+              <div class="hidden"></div>
+            </td>
+            <td>
+              <div class="hidden"></div>
+            </td>
+            <td>
+              <div class="hidden border border-dark">運転席</div>
+            </td>
+          </tr>
+        {% elif loop.index == 2 %}
+          <tr>
+            <td>
+              {% if seat == '0' %}
+              <div class="seat">
+              {% else %}
+              <div class="me">
+              {% endif %}
+              {{loop.index}}
+              <div class="senaka"></div>
+              </div>
+            </td>
+            <td>
+              <div class="hidden"></div>
+            </td>
+        {% elif loop.index == 3 or loop.index == 5 or loop.index == 6 or loop.index == 8 or loop.index == 9 or loop.index == 10 or loop.index == 12 or
+        loop.index == 13 or loop.index == 14 or loop.index == 16 or loop.index == 17 or loop.index == 18 or loop.index == 20 or loop.index == 21 or loop.index == 22 or loop.index == 24 or loop.index == 25 or loop.index == 26 %}
+          <td>
+            {% if seat == '0' %}
+              <div class="seat">
+            {% else%}
+              <div class="me">
+            {% endif %}
+              {{loop.index}}
+              <div class="senaka"></div>
+              </div>
+          </td>
+        {% elif loop.index == 4 %}
+          <td>
+            {% if seat == '0' %}
+            <div class="seat">
+            {% else%}
+            <div class="me">
+            {% endif %}
+            {{loop.index}}
+            <div class="senaka"></div>
+            </div>
+          </td>
+          </tr>
+          <tr>
+          <td>
+            <div class="hidden">搭乗口</div>
+          </td>
+        {% elif loop.index == 7 or loop.index == 11 or loop.index == 15 or loop.index == 19 or loop.index == 23 or loop.index == 27 %}
+          <td>
+            {% if seat == '0' %}
+              <div class="seat">
+            {% else%}
+              <div class="me">
+            {% endif%}
+            {{loop.index}}
+              <div class="senaka"></div> 
+              </div>
+          </td>
+          </tr>
+        {% endif %}
+      {% endfor %}
+    </table>
+    <p>＊キャンセルされる場合は<a href="https://shuttlebus.kutc.kansai-u.ac.jp">予約システム</a>から早めにキャンセルをお願いします</p>
+  </div>
+</body>
+</html>
