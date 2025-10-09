@@ -1,11 +1,15 @@
+import secrets
+
+# delayはバスの遅延などを考慮して、出発時刻の+5分以内までは待機します。
+
 def get_bus():
-    global idm
+    """
+    Busの定期券のIDmを生成
+    """
     try:
-        # USB接続
-        clf = nfc.ContactlessFrontend('usb')  # リーダーの接続確認
-        tag = clf.connect(rdwr={'on-connect': lambda tag: False})
-        idm = binascii.hexlify(tag.identifier).upper()
-        idm = idm.decode()
+        # 8バイト分のランダムな16進表現（例: 'A1B2C3D4E5F60708'）
+        idm = secrets.token_hex(8).upper()
         return idm
-    except AttributeError:
-        print("error")
+    except Exception as e:
+        print("ID生成エラー:", e)
+        return None
