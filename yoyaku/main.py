@@ -1,4 +1,3 @@
-
 from flask import Flask, render_template
 
 app = Flask(__name__, static_folder='static', template_folder='templates')
@@ -6,14 +5,14 @@ app = Flask(__name__, static_folder='static', template_folder='templates')
 
 @app.route('/')
 def index():
-	# Render the provided templates/top.html
+	# top.htmlを表示
 	return render_template('top.html')
 
 
-# Expose WSGI application object for mod_wsgi-express
+# wsgi.pyからFlaskアプリケーションをインポートできるようにする
 application = app
 
 
 if __name__ == '__main__':
-	# Run a debug server for local development
+	# ローカルでのデバッグ実行用
 	app.run(host='0.0.0.0', port=8000, debug=True)

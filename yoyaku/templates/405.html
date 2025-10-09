@@ -55,9 +55,7 @@
     <div class="error-container">
         <h1>405 Not allow method</h1>
         <p>アクセスした機能は現在利用できません</p>
-        {% if username == 'jimu' %}
-            <button onclick="redirectToNextPage('{{ url_for('jimu') }}')">メニューへ</button>
-        {% elif username == 'student' %}
+        {% if username == 'student' %}
             <button onclick="redirectToNextPage('{{ url_for('personal') }}')">メニューへ</button>
         {% else %}
             <button onclick="redirectToNextPage('{{ url_for('top') }}')">ログイン画面へ</button>

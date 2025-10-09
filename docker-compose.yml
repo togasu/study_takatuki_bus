@@ -23,9 +23,8 @@ services:
     image: takatuki_bus_regist:latest
     platform: linux/arm/v7
     container_name: regist
-    tty: true
-    stdin_open: true
-    command: tail -f /dev/null
+    ports:
+    - "8001:8000" 
     restart: unless-stopped
     networks:
       internal_net:
@@ -38,9 +37,8 @@ services:
     image: takatuki_bus_auth:latest
     platform: linux/arm/v7
     container_name: auth
-    tty: true
-    stdin_open: true
-    command: tail -f /dev/null
+    ports:
+      - "8000:8000" 
     restart: unless-stopped
     networks:
       internal_net:

@@ -11,6 +11,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 # - net-tools: ifconfig など
 # - iproute2, dnsutils: ネットワーク診断用ユーティリティ
 # - ca-certificates/locales/procps: 基本的ユーティリティ
+# - python3, python3-pip: Python とパッケージマネージャー
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         sudo \
@@ -21,6 +22,8 @@ RUN apt-get update \
         ca-certificates \
         locales \
         procps \
+        python3 \
+        python3-pip \
     && rm -rf /var/lib/apt/lists/*
 
 # ping がコンテナ内で動くように setuid を付ける（実行時に追加のケイパビリティが必要な場合もあります）
@@ -38,10 +41,18 @@ WORKDIR /home/pi
 USER pi
 ENV HOME=/home/pi
 
+# アプリケーションファイルをコピー
+COPY --chown=pi:pi . /home/pi/app/
+WORKDIR /home/pi/app
 
-# デフォルトコマンドは特に設定しない（docker-compose の command を使う想定）
+# Python の依存関係をインストール
+RUN pip3 install --user --upgrade pip
+RUN pip3 install --user -r requirements.txt
 
-# 注意:
-# - Windows/x86 ホスト上で ARM イメージをビルド/実行する場合、QEMU を使ったエミュレーション設定が必要です。
-# - ping はセットアップ済みですが、コンテナ実行時に NET_RAW ケイパビリティが必要な場合があります。
-#   その場合は実行時に --cap-add=NET_RAW を付けるか、docker-compose に cap_add: - NET_RAW を追加してください。
+# Flask アプリケーションを起動するポートを公開
+EXPOSE 8000
+
+# Flask アプリケーションを起動
+CMD ["python3", "main.py"]
+
+

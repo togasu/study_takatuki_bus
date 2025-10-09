@@ -57,9 +57,7 @@
         <p>サーバーエラーです。</p>
 	<p>再度ログインしなおしてください。</p>
         <p>もし復旧しない場合は管理者に問い合わせてください。</p>
-        {% if username == 'jimu' %}
-            <button onclick="redirectToNextPage('{{ url_for('jimu') }}')">メニューへ</button>
-        {% elif username == 'student' %}
+        {% if username == 'student' %}
             <button onclick="redirectToNextPage('{{ url_for('personal') }}')">メニューへ</button>
         {% else %}
             <button onclick="redirectToNextPage('{{ url_for('top') }}')">ログイン画面へ</button>

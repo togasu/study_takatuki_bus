@@ -18,6 +18,7 @@
     - ペナルティがかかった場合は予約ができないようにすること  
 - 全体について  
     - SSL化すること  
+    - logを取ること
 
 ### モデルの定義
 モデルは定義は下記のように設定してください。    
@@ -75,6 +76,8 @@ Docker Desktopがインストールされていないと動きませんので、
 - [Windowsの方法](https://qiita.com/zembutsu/items/a98f6f25ef47c04893b3)  
 - [Macの方法](https://hanlabo.co.jp/memorandum/3454/)  
 
+### 変更
+変更を加える際はrequirements.txtにパッケージを書き入れてください。  
 
 ### 試す
 変更する部分を書いたとき、下記のコマンドをターミナルに入力しwebappを起動します。  

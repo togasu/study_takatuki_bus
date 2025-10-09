@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=1080px, height=1080px, initial-scale=1.0"
+    />
+    <title>バスの利用認証システム認証失敗</title>
+
+    <style>
+      /*画面の余白を削除*/
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        overflow: hidden;
+      }
+
+      /*画面サイズを指定*/
+      .all {
+        height: 1080px;
+        width: 1080px;
+      }
+
+      /*ヘッダーの背景など*/
+      .header {
+        display: flex;
+        height: 216px;
+        width: 1080px;
+        background-color: #212166;
+        justify-content: center;
+      }
+
+      /*ヘッダー文字 (Sojo Bus)*/
+      .header-text {
+        background-color: #212166;
+        color: #fffdfd;
+        font-size: 96px;
+        line-height: 297px;
+      }
+
+      /*メインの背景など*/
+      .main {
+        height: 648px;
+        width: 1080px;
+        background-color: #fff;
+        padding-top: 125px;
+      }
+
+      /*メイン文字*/
+      .main-text {
+        font-size: 70px;
+        background-color: #fff;
+        text-align: center;
+      }
+
+      /*フッターの背景など*/
+      .footer {
+        display: flex;
+        flex-direction: column;
+        height: 216px;
+        width: 1080px;
+        background-color: #212166;
+      }
+
+      /*フッターの線*/
+      .footer-line {
+        height: 10px;
+        width: 1080px;
+        margin-top: 141px;
+        background-color: #fff;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!--Contain all display-->
+    <div class="all">
+      <!--Header-->
+      <div class="header">
+        <p class="header-text">Sojo Bus</p>
+      </div>
+
+      <!--Main-->
+      <div class="main">
+        <p class="main-text">予約の確認に</p>
+        <p class="main-text">失敗しました。</p>
+      </div>
+
+      <!--Footer-->
+      <div class="footer">
+        <div class="footer-line"></div>
+      </div>
+    </div>
+
+    <script>
+      function moveToAnotherPage() {
+        setTimeout(function () {
+          window.location.href = "/";
+        }, 3000);
+      }
+
+      moveToAnotherPage();
+    </script>
+  </body>
+</html>
